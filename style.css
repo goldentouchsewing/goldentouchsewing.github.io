@@ -38,3 +38,7 @@ footer a{margin-inline-end:18px;color:var(--gold);text-decoration:none}
 .page-h{padding:44px 0 6px}
 @media(max-width:760px){.hero .wrap,.two{grid-template-columns:1fr}.hero h1{font-size:1.7rem}.hero{padding:44px 0}.nav{flex-wrap:nowrap;padding:8px 12px;gap:8px}.brand{gap:6px;font-size:.92rem;white-space:nowrap}.brand img{width:34px;height:34px}nav{white-space:nowrap}nav a{margin-inline-start:9px;font-size:.84rem;padding:2px 0}.btn.alt{margin-inline-start:0}.hero .btn{margin-inline-end:8px}}
 @media(max-width:380px){.brand span{display:none}}
+
+.grid.tall .card img{aspect-ratio:3/4}
+.grid.tall{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+@media(max-width:760px){.grid.tall{grid-template-columns:1fr 1fr;gap:12px}.grid.tall .card h3{font-size:.95rem}.grid.tall .card div{padding:10px 12px}}
