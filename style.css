@@ -68,3 +68,32 @@ nav a{display:inline-block;min-height:32px}
 a.card.cat{text-decoration:none;color:inherit;display:block}
 a.card.cat:hover{border-color:var(--gold,#DBC289)}
 a.card.cat h3{margin:0}
+
+/* ---- Ramadan section ---- */
+.ram-hero{background:#0b0b0b;color:var(--cream);padding:64px 0;border-bottom:3px solid var(--gold);position:relative;overflow:hidden}
+.ram-hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(219,194,137,.18),transparent 62%);pointer-events:none}
+.ram-hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;position:relative;z-index:1}
+.ram-hero h1{color:var(--gold);font-size:2.3rem}
+.ram-hero p{opacity:.92}
+.ram-hero img{width:100%;border-radius:14px;border:1px solid var(--gold);display:block;aspect-ratio:4/3;object-fit:cover}
+.ram-kicker{display:inline-block;background:#123A2E;color:var(--gold);border:1px solid rgba(219,194,137,.55);border-radius:30px;padding:4px 16px;font-family:'Cairo';font-size:.85rem;margin-bottom:14px}
+.ram-swatches{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none}
+.ram-swatches li{display:flex;align-items:center;gap:8px;font-size:.9rem;font-family:'Cairo'}
+.ram-swatches i{width:20px;height:20px;border-radius:50%;display:inline-block;border:1px solid rgba(245,239,227,.45)}
+.ram-band{background:#0b0b0b;color:var(--cream);border-bottom:3px solid var(--gold);padding:46px 0}
+.ram-band .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.ram-band h2{color:var(--gold);font-size:1.9rem}
+.ram-band img{width:100%;border-radius:12px;border:1px solid var(--gold);aspect-ratio:4/3;object-fit:cover;display:block}
+.ram-sec{padding:56px 0}
+.ram-sec.alt{background:#efe5d2}
+.ram-intro{max-width:760px;opacity:.9;margin:0 0 22px}
+.ram-card{display:flex;flex-direction:column}
+.ram-card div{display:flex;flex-direction:column;flex:1}
+.ram-card .ram-btn{margin-top:auto;align-self:flex-start;padding:10px 18px;font-size:.95rem}
+.ram-tag{display:inline-block;font-family:'Cairo';font-size:.78rem;background:#123A2E;color:var(--gold);border-radius:6px;padding:2px 10px;margin-bottom:8px;align-self:flex-start}
+.ram-note{background:#fffdf8;border:1px solid rgba(193,176,122,.5);border-radius:12px;padding:14px 18px;font-size:.93rem;opacity:.92;max-width:860px}
+.ram-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.ram-step{background:#fffdf8;border:1px solid rgba(193,176,122,.45);border-radius:12px;padding:18px 20px}
+.ram-step b{font-family:'Cairo';color:#123A2E}
+.ram-step p{margin:6px 0 0;font-size:.95rem;opacity:.88}
+@media(max-width:760px){.ram-hero,.ram-band .wrap{grid-template-columns:1fr}.ram-hero{padding:40px 0}.ram-hero h1{font-size:1.7rem}.ram-band h2{font-size:1.5rem}.ram-sec{padding:38px 0}}
