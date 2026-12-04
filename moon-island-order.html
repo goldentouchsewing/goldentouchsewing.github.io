@@ -45,18 +45,12 @@
 
 <div class="order-card" id="formCard">
 <h3>بيانات الطلب</h3>
-<form id="orderForm" novalidate>
-<div class="field"><label for="name">الاسم بالكامل</label><input id="name" name="name" type="text" autocomplete="name" required placeholder="مثال: سارة أحمد"></div>
-<div class="field"><label for="phone">رقم الموبايل</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01xxxxxxxxx"><p class="hint">رقم مصري، ١١ رقم.</p></div>
-<div class="field"><label for="address">العنوان بالتفصيل</label><textarea id="address" name="address" required placeholder="المحافظة، المدينة، الشارع، رقم العمارة، الدور، الشقة، وأي علامة مميزة"></textarea></div>
-<div class="field"><label for="qty">الكمية</label><input id="qty" name="qty" type="number" min="1" max="10" step="1" value="1" inputmode="numeric" required></div>
+<p class="hint" style="margin-bottom:12px">املأي الفورم ده، وبعد ما تبعتيه هتلاقي خطوة الدفع تحت على طول.</p>
+<div style="margin:6px 0 18px"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLScwudd5wML8bYaW4diXmestPyAcA1AmPBGHKtumbQslWnHjcQ/viewform?embedded=true" width="100%" height="1080" frameborder="0" marginheight="0" marginwidth="0" loading="lazy" title="فورم طلب Moon Island — بيبي نست" style="width:100%;min-height:1080px;border:0;border-radius:12px;background:#fff">جارٍ تحميل الفورم…</iframe></div>
 <div class="total-row"><span>الإجمالي</span><span id="totalOut">1500 جنيه</span></div>
-<button class="btn btn-full" type="submit">تأكيد الطلب</button>
-<p class="hint">الطلب مش بيتسجل غير لما تبعتي بياناته على واتساب في الخطوة اللي بعدها.</p>
-</form>
 </div>
 
-<div class="order-card" id="confirmCard" hidden>
+<div class="order-card" id="confirmCard">
 <h3>خطوة أخيرة: التحويل</h3>
 <p>حوّلي المبلغ على فودافون كاش، وبعدها ابعتي بيانات الطلب وصورة الإيصال على واتساب.</p>
 <div class="pay-box">
@@ -65,7 +59,6 @@
 <button class="copy-btn" type="button" id="copyBtn">نسخ الرقم</button>
 <small>المبلغ المطلوب: <b id="payAmount">1500 جنيه</b><br>حوّلي نفس المبلغ بالظبط عشان الطلب يتأكد بسرعة.</small>
 </div>
-<ul class="summary" id="summaryList"></ul>
 <div class="warn"><b>مهم:</b> التحويل بيتأكد يدويًا قبل التنفيذ. مش هيتنفذ الطلب غير بعد ما نتأكد من استلام المبلغ، وبعدها بنتواصل معاك على رقم الموبايل اللي كتبتيه.</div>
 <a class="btn btn-full" id="waBtn" href="#" target="_blank" rel="noopener">ابعتلي بيانات الطلب على واتساب</a>
 <p class="hint" style="margin-top:10px">لما واتساب يفتح، ابعتي الرسالة الجاهزة، وارفعي صورة الإيصال معاها.</p>
@@ -76,39 +69,11 @@
 <footer><div class="wrap"><div><strong style="font-family:Cairo">Golden Touch لمفروشات المنزل</strong><br><small>© 2026 جميع الحقوق محفوظة</small></div><div><a href="https://www.facebook.com/goldentouchsewing1" target="_blank" rel="noopener">فيسبوك</a><a href="https://www.facebook.com/groups/goldentouch.sewing" target="_blank" rel="noopener">المجموعة</a><a href="https://www.instagram.com/golden_touch_sewing" target="_blank" rel="noopener">إنستجرام</a><a href="https://golden-touch-sewing.blogspot.com/" target="_blank" rel="noopener">المدونة</a></div></div></footer><a class="fb-float" href="https://www.facebook.com/goldentouchsewing1" target="_blank" rel="noopener">تواصل معنا</a>
 <script>
 (function(){
-  var UNIT=1500, VC='01015388691', WA='201015388691';
-  var form=document.getElementById('orderForm'), card=document.getElementById('formCard'),
-      conf=document.getElementById('confirmCard'), qty=document.getElementById('qty'),
-      totalOut=document.getElementById('totalOut'), payAmount=document.getElementById('payAmount'),
-      list=document.getElementById('summaryList'), wa=document.getElementById('waBtn');
-  function ar(n){return String(n)}
-  function total(){var q=parseInt(qty.value||'1',10); if(isNaN(q)||q<1)q=1; if(q>10)q=10; return q*UNIT}
-  function refresh(){totalOut.textContent=ar(total())+' جنيه'; payAmount.textContent=ar(total())+' جنيه'}
-  qty.addEventListener('input',refresh); refresh();
-  document.getElementById('copyBtn').addEventListener('click',function(){
-    var b=this;
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(VC).then(function(){b.textContent='اتنسخ';setTimeout(function(){b.textContent='نسخ الرقم'},2000)})}
-    else{b.textContent=VC}
-  });
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var name=document.getElementById('name').value.trim(),
-        phone=document.getElementById('phone').value.trim(),
-        addr=document.getElementById('address').value.trim(),
-        q=parseInt(qty.value||'1',10);
-    if(!name){alert('اكتبي الاسم بالكامل');document.getElementById('name').focus();return}
-    if(!/^01[0-9]{9}$/.test(phone)){alert('رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01');document.getElementById('phone').focus();return}
-    if(addr.length<10){alert('اكتبي العنوان بالتفصيل (الشارع ورقم العمارة والدور)');document.getElementById('address').focus();return}
-    if(isNaN(q)||q<1){q=1;qty.value=1}
-    var sum=q*UNIT;
-    var rows=[['الاسم',name],['الموبايل',phone],['العنوان',addr],['الكمية',ar(q)],['الإجمالي',ar(sum)+' جنيه']];
-    list.innerHTML=rows.map(function(r){return '<li><b>'+r[0]+'</b><span>'+r[1]+'</span></li>'}).join('');
-    refresh();
-    var msg='طلب Moon Island — بيبي نست\nالاسم: '+name+'\nالموبايل: '+phone+'\nالعنوان: '+addr+'\nالكمية: '+q+'\nالإجمالي: '+sum+' جنيه\nهبعت صورة الإيصال بعد التحويل على فودافون كاش.';
-    wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
-    card.hidden=true; conf.hidden=false;
-    conf.scrollIntoView({behavior:'smooth',block:'start'});
-  });
+  var VC='01015388691', WA='201015388691';
+  var wa=document.getElementById('waBtn');
+  if(wa){wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent('طلب Moon Island — بيبي نست\nعملت الطلب في الفورم، وهبعت صورة الإيصال بعد التحويل على فودافون كاش.');}
+  var cb=document.getElementById('copyBtn');
+  if(cb){cb.addEventListener('click',function(){var b=this;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(VC).then(function(){b.textContent='اتنسخ';setTimeout(function(){b.textContent='نسخ الرقم'},2000)})}else{b.textContent=VC}});}
 })();
 </script>
 </body></html>
