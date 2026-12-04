@@ -27,7 +27,7 @@
 .summary li b{font-weight:700}
 .summary li span{opacity:.85;text-align:end}
 [hidden]{display:none!important}
-@media(max-width:760px){.order-card{padding:16px}.wrap{padding-inline:16px}}
+@media(max-width:760px){.order-card{padding:16px}.wrap{padding-inline:16px}.nav{flex-wrap:wrap;justify-content:center;gap:6px 8px}.brand{width:100%;justify-content:center}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px}nav a{margin:0}.fb-float{display:none}}
 </style></head><body>
 <a class="skip" href="#main">تخطي إلى المحتوى</a>
 <header><div class="nav"><a class="brand" href="index.html"><img src="logo.jpg" alt="Golden Touch" width="44" height="44"><span>Golden Touch</span></a><nav><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="moon-island.html">Moon Island</a><a href="https://golden-touch-sewing.blogspot.com/" target="_blank" rel="noopener">المدونة</a><a href="contact.html">تواصل</a></nav></div></header>
@@ -35,7 +35,7 @@
 <section style="padding-top:20px"><div class="wrap order-wrap">
 <h2>طلب Moon Island</h2><div class="line"></div>
 <p>بيبي نست مبطّن بحواف كشكشة، مع مخدة مطبوع عليها نجوم وأربطة تثبيت. املأي بياناتك تحت، وبعدها هتلاقي رقم فودافون كاش والمبلغ الإجمالي.</p>
-<div class="order-price">١٥٠٠ جنيه للقطعة</div>
+<div class="order-price">1500 جنيه للقطعة</div>
 
 <div class="order-card" id="formCard">
 <h3>بيانات الطلب</h3>
@@ -44,7 +44,7 @@
 <div class="field"><label for="phone">رقم الموبايل</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01xxxxxxxxx"><p class="hint">رقم مصري، ١١ رقم.</p></div>
 <div class="field"><label for="address">العنوان بالتفصيل</label><textarea id="address" name="address" required placeholder="المحافظة، المدينة، الشارع، رقم العمارة، الدور، الشقة، وأي علامة مميزة"></textarea></div>
 <div class="field"><label for="qty">الكمية</label><input id="qty" name="qty" type="number" min="1" max="10" step="1" value="1" inputmode="numeric" required></div>
-<div class="total-row"><span>الإجمالي</span><span id="totalOut">١٥٠٠ جنيه</span></div>
+<div class="total-row"><span>الإجمالي</span><span id="totalOut">1500 جنيه</span></div>
 <button class="btn btn-full" type="submit">تأكيد الطلب</button>
 <p class="hint">الطلب مش بيتسجل غير لما تبعتي بياناته على واتساب في الخطوة اللي بعدها.</p>
 </form>
@@ -57,7 +57,7 @@
 <span>رقم فودافون كاش</span><br>
 <span class="num" id="vcNum">01015388691</span>
 <button class="copy-btn" type="button" id="copyBtn">نسخ الرقم</button>
-<small>المبلغ المطلوب: <b id="payAmount">١٥٠٠ جنيه</b><br>حوّلي نفس المبلغ بالظبط عشان الطلب يتأكد بسرعة.</small>
+<small>المبلغ المطلوب: <b id="payAmount">1500 جنيه</b><br>حوّلي نفس المبلغ بالظبط عشان الطلب يتأكد بسرعة.</small>
 </div>
 <ul class="summary" id="summaryList"></ul>
 <div class="warn"><b>مهم:</b> التحويل بيتأكد يدويًا قبل التنفيذ. مش هيتنفذ الطلب غير بعد ما نتأكد من استلام المبلغ، وبعدها بنتواصل معاك على رقم الموبايل اللي كتبتيه.</div>
@@ -75,7 +75,7 @@
       conf=document.getElementById('confirmCard'), qty=document.getElementById('qty'),
       totalOut=document.getElementById('totalOut'), payAmount=document.getElementById('payAmount'),
       list=document.getElementById('summaryList'), wa=document.getElementById('waBtn');
-  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+  function ar(n){return String(n)}
   function total(){var q=parseInt(qty.value||'1',10); if(isNaN(q)||q<1)q=1; if(q>10)q=10; return q*UNIT}
   function refresh(){totalOut.textContent=ar(total())+' جنيه'; payAmount.textContent=ar(total())+' جنيه'}
   qty.addEventListener('input',refresh); refresh();
