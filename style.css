@@ -96,4 +96,4 @@ a.card.cat h3{margin:0}
 .ram-step{background:#fffdf8;border:1px solid rgba(193,176,122,.45);border-radius:12px;padding:18px 20px}
 .ram-step b{font-family:'Cairo';color:#123A2E}
 .ram-step p{margin:6px 0 0;font-size:.95rem;opacity:.88}
-@media(max-width:760px){.ram-hero,.ram-band .wrap{grid-template-columns:1fr}.ram-hero{padding:40px 0}.ram-hero h1{font-size:1.7rem}.ram-band h2{font-size:1.5rem}.ram-sec{padding:38px 0}}
+@media(max-width:760px){.ram-hero .wrap,.ram-band .wrap{grid-template-columns:1fr}.ram-hero{padding:40px 0}.ram-hero h1{font-size:1.55rem}.ram-band h2{font-size:1.5rem}.ram-sec{padding:38px 0}}
