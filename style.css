@@ -59,3 +59,12 @@ nav a{display:inline-block;min-height:32px}
 
 .fb-float{position:fixed;bottom:18px;inset-inline-start:18px;z-index:30;background:var(--gold);color:var(--ink);font-family:'Cairo';font-weight:700;text-decoration:none;padding:12px 20px;border-radius:30px;border:2px solid var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.25);min-height:44px;line-height:1.4}
 .fb-float:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+/* product gallery */
+.card .gmain img{width:100%;height:auto;display:block}
+.card .thumbs{display:flex;gap:8px;padding:10px 12px 0;overflow-x:auto}
+.card .thumbs img{width:58px;height:58px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.card .thumbs img.active{border-color:var(--gold,#DBC289)}
+/* homepage collection cards */
+a.card.cat{text-decoration:none;color:inherit;display:block}
+a.card.cat:hover{border-color:var(--gold,#DBC289)}
+a.card.cat h3{margin:0}
