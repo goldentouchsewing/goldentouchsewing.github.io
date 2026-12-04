@@ -36,7 +36,7 @@ footer a{margin-inline-end:18px;color:var(--gold);text-decoration:none}
 .links a{display:block;background:#fffdf8;border:1px solid var(--gold);border-radius:10px;padding:16px 20px;margin-bottom:14px;text-decoration:none;font-weight:700;font-family:'Cairo'}
 .links a:hover{background:var(--gold)}
 .page-h{padding:44px 0 6px}
-@media(max-width:760px){.hero .wrap,.two{grid-template-columns:1fr}.hero h1{font-size:1.7rem}.hero{padding:44px 0}.nav{flex-wrap:nowrap;padding:8px 12px;gap:8px}.brand{gap:6px;font-size:.92rem;white-space:nowrap}.brand img{width:34px;height:34px}nav{white-space:nowrap}nav a{margin-inline-start:9px;font-size:.84rem;padding:2px 0}.btn.alt{margin-inline-start:0}.hero .btn{margin-inline-end:8px}}
+@media(max-width:760px){.hero .wrap,.two{grid-template-columns:1fr}.hero h1{font-size:1.7rem}.hero{padding:44px 0}.nav{flex-wrap:wrap;justify-content:center;padding:8px 12px;gap:6px 8px}.brand{gap:6px;font-size:.92rem;white-space:nowrap}.brand img{width:34px;height:34px}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px}nav a{margin-inline-start:0;font-size:.84rem;padding:2px 0}.btn.alt{margin-inline-start:0}.hero .btn{margin-inline-end:8px}}
 @media(max-width:380px){.brand span{display:none}}
 
 .grid.tall .card img{aspect-ratio:3/4}
