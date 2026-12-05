@@ -97,3 +97,6 @@ a.card.cat h3{margin:0}
 .ram-step b{font-family:'Cairo';color:#123A2E}
 .ram-step p{margin:6px 0 0;font-size:.95rem;opacity:.88}
 @media(max-width:760px){.ram-hero .wrap,.ram-band .wrap{grid-template-columns:1fr}.ram-hero{padding:40px 0}.ram-hero h1{font-size:1.55rem}.ram-band h2{font-size:1.5rem}.ram-sec{padding:38px 0}}
+
+.card .btn-order{display:inline-block;margin-top:12px;background:var(--gold);color:var(--ink);padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700;font-family:'Cairo';font-size:.95rem;border:1px solid var(--gold2)}
+.card .btn-order:hover{background:var(--gold2)}
